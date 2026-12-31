@@ -13,9 +13,11 @@ function reverseLines(buf: Buffer): Buffer {
   }
   if (start < buf.length) lines.push(buf.subarray(start));
   lines.reverse();
-  const parts: Buffer[] = [];
-  for (const line of lines) {
-    parts.push(line, Buffer.from([0x0a]));
+  const lf = Buffer.from([0x0a]);
+  const parts: Buffer[] = new Array(lines.length * 2);
+  for (let i = 0; i < lines.length; i++) {
+    parts[i * 2] = lines[i];
+    parts[i * 2 + 1] = lf;
   }
   return Buffer.concat(parts);
 }
